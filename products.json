@@ -1,0 +1,18 @@
+{
+  "hiro": {
+    "name": "ProGamer X500 Ergonomic Chair",
+    "price": "$299",
+    "rating": 4.5,
+    "reviews": 128,
+    "description": "Experience ultimate comfort with our premium lumbar support system and 4D adjustable armrests. Engineered for long gaming or working sessions.",
+    "color": "#FF2A5F"
+  },
+  "kanji": {
+    "name": "Titanium Smart Watch V2",
+    "price": "$199",
+    "rating": 4.8,
+    "reviews": 342,
+    "description": "Track your fitness and stay connected with the sleek titanium build, 14-day battery life, and vibrant AMOLED display.",
+    "color": "#4A90E2"
+  }
+}

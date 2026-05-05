@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AR Marker Sheet</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            text-align: center; 
+            background: #f8f9fa; 
+            padding: 20px; 
+            margin: 0; 
+        }
+        /* Column Layout using Grid */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .marker-card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            border: 2px solid transparent;
+        }
+        .marker-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            border-color: #4A90E2;
+        }
+        .marker-card img {
+            width: 100%;
+            max-width: 150px;
+            height: auto;
+            image-rendering: pixelated; /* Keeps barcodes sharp */
+            margin-bottom: 15px;
+        }
+        h1 { color: #1A1A2E; margin-bottom: 5px; }
+        p.subtitle { color: #6B7280; margin-bottom: 30px; }
+        h3 { margin: 0 0 10px 0; color: #333; }
+        
+        /* Fullscreen Overlay Modal */
+        #modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #ffffff;
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        #modal.active {
+            display: flex;
+        }
+        #modal-img {
+            width: 80vmin; /* 80% of viewport min dimension */
+            height: 80vmin;
+            image-rendering: pixelated;
+            border: 10px solid black;
+        }
+        .close-btn {
+            margin-top: 30px;
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            background: #FF2A5F;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 42, 95, 0.3);
+            transition: background 0.2s;
+        }
+        .close-btn:hover { background: #e02452; }
+    </style>
+</head>
+<body>
+    <h1>AR Barcode Markers</h1>
+    <p class="subtitle">Click on any marker to expand it full screen for easy scanning!</p>
+    
+    <div class="grid-container" id="container"></div>
+
+    <!-- Fullscreen Modal -->
+    <div id="modal">
+        <h2 id="modal-title" style="margin-bottom: 20px; font-size: 32px;"></h2>
+        <img id="modal-img" src="" alt="Fullscreen Marker">
+        <button class="close-btn" onclick="closeModal()">Close Fullscreen</button>
+    </div>
+
+    <script>
+        const container = document.getElementById('container');
+        // Generate 10 cards dynamically
+        for (let i = 0; i < 10; i++) {
+            const card = document.createElement('div');
+            card.className = 'marker-card';
+            card.onclick = () => openModal(i);
+            card.innerHTML = `
+                <h3>Product ${i}</h3>
+                <!-- Loads the local images we just downloaded -->
+                <img src="/markers/${i}.png" alt="Marker ${i}">
+                <p style="margin:0; color:#666;">Barcode Value: ${i}</p>
+            `;
+            container.appendChild(card);
+        }
+
+        const modal = document.getElementById('modal');
+        const modalImg = document.getElementById('modal-img');
+        const modalTitle = document.getElementById('modal-title');
+
+        function openModal(id) {
+            modalImg.src = `/markers/${id}.png`;
+            modalTitle.textContent = `Product ${id} (Value: ${id})`;
+            modal.classList.add('active');
+            
+            // Try to make the browser go actual fullscreen
+            if (document.documentElement.requestFullscreen) {
+                document.documentElement.requestFullscreen().catch(err => {
+                    console.log("Fullscreen API error:", err);
+                });
+            }
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+            
+            // Exit browser fullscreen
+            if (document.fullscreenElement) {
+                document.exitFullscreen().catch(err => {
+                    console.log("Exit fullscreen error:", err);
+                });
+            }
+        }
+    </script>
+</body>
+</html>
